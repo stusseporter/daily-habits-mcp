@@ -1,0 +1,20 @@
+# Crontab entries for Daily Habits MCP
+# Install with: crontab /root/daily-habits-mcp/cron/crontab.txt
+
+# Daily 6 AM ET — Assign today's habit to each user
+0 6 * * * cd /root/daily-habits-mcp && python3 cron/assign_daily_habits.py >> /var/log/daily-habits/assign.log 2>&1
+
+# Daily 7 AM ET — Send "Today's habit" email
+0 7 * * * cd /root/daily-habits-mcp && python3 cron/send_daily_emails.py >> /var/log/daily-habits/email.log 2>&1
+
+# Daily 9 PM ET — Send "Don't break the chain" reminder (if not checked in)
+0 21 * * * cd /root/daily-habits-mcp && python3 cron/send_evening_reminder.py >> /var/log/daily-habits/reminder.log 2>&1
+
+# Daily 9 PM ET — Send "Share your streak" prompt (if streak >= 3)
+30 21 * * * cd /root/daily-habits-mcp && python3 cron/send_share_prompt.py >> /var/log/daily-habits/share.log 2>&1
+
+# Mondays 7 AM ET — Weekly recap email
+0 7 * * 1 cd /root/daily-habits-mcp && python3 cron/send_weekly_digest.py >> /var/log/daily-habits/weekly.log 2>&1
+
+# Daily midnight ET — Recalculate streaks
+0 0 * * * cd /root/daily-habits-mcp && python3 cron/calculate_streaks.py >> /var/log/daily-habits/streaks.log 2>&1
